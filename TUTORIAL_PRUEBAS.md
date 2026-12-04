@@ -98,6 +98,7 @@ El cambio de usuario de demostración se realiza directamente desde el **chip de
 |----------|--------|-----|-----------------|---------------------|
 | `jperez` | Juan Pérez | EB (Encargado de Bolsines) | CM Buenos Aires Central | Flujo principal, A2, A4/A5 (3 bolsines enviados) |
 | `mlopez` | María López | GCM (Gerente de CM) | CM Buenos Aires Central | Flujo principal con rol GCM (3 bolsines enviados) |
+| `rfernandez` | Roberto Fernández | GCM (Gerente de CM) | CM Córdoba Capital | Flujo principal con otra comisión (1 bolsín enviado, #1004, hacia CM Buenos Aires Central) |
 | `cmendez` | Carla Méndez | GCM (Gerente de CM) | CM Rosario | A1 — Sin bolsines enviados |
 | `lgarcia` | Luis García | GCM (Gerente de CM) | CM Mendoza | A1 — Sin bolsines enviados |
 
