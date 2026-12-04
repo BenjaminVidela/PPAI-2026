@@ -1,0 +1,325 @@
+@if (colapsado()) {
+  <button
+    type="button"
+    class="sp-expand-pill lg-surface-elevated lg-focusable"
+    aria-label="Mostrar panel de bolsines"
+    (click)="toggleColapsar.emit()"
+  >
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>Bolsines</span>
+    @if (totalBolsines() > 0) {
+      <span class="sp-expand-count">{{ bolsines().length }}</span>
+    }
+  </button>
+} @else {
+  <aside
+    class="sp-panel lg-surface"
+    [class.sp-panel--sheet-minima]="sheetEstado() === 'minima'"
+    [class.sp-panel--sheet-media]="sheetEstado() === 'media'"
+    [class.sp-panel--sheet-expandida]="sheetEstado() === 'expandida'"
+    aria-label="Lista y filtros de bolsines enviados"
+  >
+    <!-- Handle táctil para bottom sheet en móvil (mínima / media / expandida) -->
+    <div
+      class="sp-sheet-handle-zone"
+      (touchstart)="onTouchStart($event)"
+      (touchmove)="onTouchMove($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      <button
+        type="button"
+        class="sp-sheet-handle-btn lg-focusable"
+        [attr.aria-expanded]="sheetEstado() !== 'minima'"
+        [attr.aria-label]="etiquetaHandleMovil()"
+        (click)="ciclarSheetMovil()"
+      >
+        <span class="sp-sheet-bar" aria-hidden="true"></span>
+        @if (sheetEstado() === 'minima') {
+          <span class="sp-sheet-resumen">
+            @if (bolsinSeleccionado(); as sel) {
+              <span class="sp-sheet-resumen-texto">
+                <strong>Bolsín #{{ sel.numeroBolsin }}</strong> · {{ sel.cmDestinoNombre }}
+              </span>
+            } @else {
+              <span class="sp-sheet-resumen-texto">
+                <strong>{{ textoContador() }}</strong>
+              </span>
+            }
+            <span class="sp-sheet-resumen-accion">
+              Ver lista ({{ bolsines().length }})
+            </span>
+          </span>
+        }
+      </button>
+    </div>
+
+    <div class="sp-contenido-sheet">
+      <!-- Cabecera del panel -->
+      <div class="sp-header">
+        <div class="sp-header-texto">
+          <h2 class="sp-titulo">Bolsines en tránsito</h2>
+          @if (cmVisible()) {
+            <p class="sp-subtitulo">Bolsines enviados desde {{ cmVisible() }}</p>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="sp-btn-colapsar lg-focusable"
+          aria-label="Ocultar panel lateral"
+          title="Ocultar panel para ver el mapa completo"
+          (click)="toggleColapsar.emit()"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Buscador destacado (precinto) -->
+      <div class="sp-busqueda-bloque">
+        <div class="sp-search-wrap">
+          <svg class="sp-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7" />
+            <path d="M13.2 13.2L16.8 16.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+
+          <label class="lg-sr-only" for="sp-input-precinto">Buscar por número de precinto</label>
+          <input
+            id="sp-input-precinto"
+            type="text"
+            class="sp-search-input lg-focusable"
+            placeholder="Buscar por precinto..."
+            [value]="filtros().precinto"
+            (focus)="onFocoBuscador()"
+            (input)="actualizarPrecinto($any($event.target).value)"
+            autocomplete="off"
+          />
+
+          @if (filtros().precinto) {
+            <button
+              type="button"
+              class="sp-clear-btn lg-focusable"
+              aria-label="Limpiar búsqueda por precinto"
+              (click)="actualizarPrecinto('')"
+            >
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="sp-btn-filtros lg-focusable"
+          [class.sp-btn-filtros--activo]="filtrosAbiertos() || cantidadFiltrosAvanzados() > 0"
+          [attr.aria-expanded]="filtrosAbiertos()"
+          aria-controls="sp-filtros-avanzados"
+          (click)="toggleFiltros()"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 5.5H16.5M6 10H14M8.5 14.5H11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span>Filtros</span>
+          @if (cantidadFiltrosAvanzados() > 0) {
+            <span class="sp-filtros-badge">{{ cantidadFiltrosAvanzados() }}</span>
+          }
+        </button>
+      </div>
+
+      <!-- Panel de filtros colapsables -->
+      @if (filtrosAbiertos()) {
+        <div id="sp-filtros-avanzados" class="sp-filtros-drawer" role="region" aria-label="Filtros adicionales">
+          <div class="sp-campo">
+            <label class="sp-campo-label" for="sp-filtro-cm">CM destino</label>
+            <input
+              id="sp-filtro-cm"
+              type="text"
+              list="sp-cm-destinos-list"
+              class="sp-input lg-focusable"
+              placeholder="Todas las comisiones..."
+              [value]="filtros().cmDestino"
+              (input)="actualizarCMDestino($any($event.target).value)"
+              autocomplete="off"
+            />
+            <datalist id="sp-cm-destinos-list">
+              @for (cm of cmDestinosDisponibles(); track cm) {
+                <option [value]="cm"></option>
+              }
+            </datalist>
+          </div>
+
+          @if (fechasDisponibles().length > 0) {
+            <div class="sp-campo">
+              <label class="sp-campo-label" for="sp-filtro-fecha">Fecha de actualización GPS</label>
+              <select
+                id="sp-filtro-fecha"
+                class="sp-select lg-focusable"
+                [value]="filtros().fechaActualizacion"
+                (change)="actualizarFecha($any($event.target).value)"
+              >
+                <option value="">Todas las fechas</option>
+                @for (fecha of fechasDisponibles(); track fecha) {
+                  <option [value]="fecha">{{ fecha }}</option>
+                }
+              </select>
+            </div>
+          }
+
+          <div class="sp-campo">
+            <span class="sp-campo-label" id="sp-gps-group-label">Señal GPS</span>
+            <div class="sp-segmented" role="group" aria-labelledby="sp-gps-group-label">
+              <button
+                type="button"
+                class="sp-seg-btn lg-focusable"
+                [class.sp-seg-btn--activo]="filtros().senalGps === 'todos'"
+                [attr.aria-pressed]="filtros().senalGps === 'todos'"
+                (click)="actualizarSenalGps('todos')"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="sp-seg-btn lg-focusable"
+                [class.sp-seg-btn--activo]="filtros().senalGps === 'con-gps'"
+                [attr.aria-pressed]="filtros().senalGps === 'con-gps'"
+                (click)="actualizarSenalGps('con-gps')"
+              >
+                Con GPS
+              </button>
+              <button
+                type="button"
+                class="sp-seg-btn lg-focusable"
+                [class.sp-seg-btn--activo]="filtros().senalGps === 'sin-gps'"
+                [attr.aria-pressed]="filtros().senalGps === 'sin-gps'"
+                (click)="actualizarSenalGps('sin-gps')"
+              >
+                Sin GPS
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Chips de filtros activos -->
+      @if (chipsActivos().length > 0) {
+        <div class="sp-chips-row" aria-label="Filtros activos">
+          @for (chip of chipsActivos(); track chip.clave) {
+            <button
+              type="button"
+              class="sp-chip lg-focusable"
+              [attr.aria-label]="'Quitar filtro ' + chip.etiqueta"
+              (click)="quitarFiltro(chip.clave)"
+            >
+              <span>{{ chip.etiqueta }}</span>
+              <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M4 4L10 10M10 4L4 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          }
+
+          <button
+            type="button"
+            class="sp-btn-limpiar lg-focusable"
+            (click)="limpiarFiltros.emit()"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      }
+
+      <!-- Contador -->
+      <div class="sp-meta-row" aria-live="polite">
+        @if (cargando()) {
+          <span class="sp-contador">Consultando posiciones GPS...</span>
+        } @else {
+          <span class="sp-contador">{{ textoContador() }}</span>
+          @if (totalBolsines() > 0 && bolsines().length !== totalBolsines()) {
+            <span class="sp-de-total">de {{ totalBolsines() }}</span>
+          }
+        }
+      </div>
+
+      <!-- Lista / Skeletons / Estados vacíos -->
+      <div class="sp-lista" role="list">
+        @if (cargando()) {
+          @for (item of [1, 2, 3]; track item) {
+            <div class="sp-skeleton-card" aria-hidden="true">
+              <div class="sp-sk-top">
+                <span class="lg-skeleton sp-sk-title"></span>
+                <span class="lg-skeleton sp-sk-badge"></span>
+              </div>
+              <span class="lg-skeleton sp-sk-route"></span>
+              <span class="lg-skeleton sp-sk-foot"></span>
+            </div>
+          }
+        } @else if (totalBolsines() === 0) {
+          <div class="sp-vacio" role="status">
+            <div class="sp-vacio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 9.5L12 5L20 9.5V16.5L12 21L4 16.5V9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M12 13V21M4 9.5L12 13L20 9.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <h3 class="sp-vacio-titulo">
+              {{ mensajeError() || 'No hay bolsines en estado Enviado para su comisión.' }}
+            </h3>
+
+            @if (usuarioActual(); as u) {
+              <p class="sp-vacio-texto">
+                Sesión activa: <strong>{{ nombreUsuarioVisible() }}</strong> ({{ u.rolNombre }}, {{ u.cmNombre }}).
+                Podés cambiar a otro usuario en el selector superior para consultar otra comisión médica.
+              </p>
+            } @else {
+              <p class="sp-vacio-texto">
+                No se encontraron bolsines enviados en esta comisión. Probá cambiar de usuario desde la barra superior.
+              </p>
+            }
+
+            <button
+              type="button"
+              class="sp-vacio-btn lg-focusable"
+              (click)="solicitarCambioUsuario.emit()"
+            >
+              Cambiar de usuario
+            </button>
+          </div>
+        } @else if (bolsines().length === 0) {
+          <div class="sp-vacio" role="status">
+            <div class="sp-vacio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" />
+                <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="sp-vacio-titulo">No hay bolsines que coincidan con el filtro.</h3>
+            <p class="sp-vacio-texto">
+              Ajustá el precinto o los criterios aplicados para ver los {{ totalBolsines() }} bolsines enviados.
+            </p>
+            <button
+              type="button"
+              class="sp-vacio-btn lg-focusable"
+              (click)="limpiarFiltros.emit()"
+            >
+              Limpiar filtros
+            </button>
+          </div>
+        } @else {
+          @for (bolsin of bolsines(); track bolsin.numeroBolsin) {
+            <div role="listitem" [attr.data-bolsin-id]="bolsin.numeroBolsin">
+              <app-bolsin-card
+                [bolsin]="bolsin"
+                [seleccionado]="bolsinSeleccionado()?.numeroBolsin === bolsin.numeroBolsin"
+                (seleccionar)="seleccionarBolsin.emit($event)"
+              />
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </aside>
+}

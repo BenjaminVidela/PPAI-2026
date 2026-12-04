@@ -1,0 +1,133 @@
+<div class="us-wrapper">
+  @if (usuarioActual(); as actual) {
+    <button
+      type="button"
+      class="us-trigger lg-focusable"
+      [class.us-trigger--abierto]="abierto()"
+      [disabled]="cargando()"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="abierto()"
+      aria-controls="user-switcher-listbox"
+      [attr.aria-label]="'Usuario activo: ' + nombreCompletoActual() + ', ' + actual.rolNombre + ', ' + actual.cmNombre + '. Cambiar usuario'"
+      (click)="toggleMenu()"
+      (keydown)="manejarTecladoTrigger($event)"
+    >
+      <span
+        class="us-avatar"
+        [style.background]="colorActual()"
+        aria-hidden="true"
+      >
+        {{ inicialesActual() }}
+      </span>
+
+      <span class="us-info">
+        <span class="us-linea-principal">
+          <span class="us-nombre">{{ nombreCompletoActual() }}</span>
+          <span
+            class="us-badge-rol"
+            [class.us-badge-rol--gcm]="actual.rolNombre === 'GCM'"
+            [title]="actual.rolDescripcion"
+          >
+            {{ actual.rolNombre }}
+          </span>
+        </span>
+        <span class="us-cm">{{ actual.cmNombre }}</span>
+      </span>
+
+      <svg
+        class="us-chevron"
+        [class.us-chevron--rotado]="abierto()"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M5.5 7.75L10 12.25L14.5 7.75"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  } @else {
+    <div class="us-skeleton-chip" aria-label="Cargando sesión de usuario">
+      <span class="lg-skeleton us-skeleton-avatar"></span>
+      <span class="us-skeleton-lines">
+        <span class="lg-skeleton us-skeleton-line-lg"></span>
+        <span class="lg-skeleton us-skeleton-line-sm"></span>
+      </span>
+    </div>
+  }
+
+  @if (abierto()) {
+    <div
+      id="user-switcher-listbox"
+      class="us-menu lg-surface-elevated"
+      role="listbox"
+      tabindex="-1"
+      aria-label="Seleccionar usuario de demostración"
+      [attr.aria-activedescendant]="'us-opt-' + indiceActivo()"
+      (keydown)="manejarTeclasMenu($event)"
+    >
+      <div class="us-menu-header">
+        <span class="us-menu-titulo">Cambiar usuario (demo)</span>
+        <span class="us-menu-ayuda">Teclas 1–4</span>
+      </div>
+
+      <div class="us-menu-lista">
+        @for (u of usuarios(); track u.username; let idx = $index) {
+          <button
+            type="button"
+            class="us-opcion lg-focusable"
+            role="option"
+            [id]="'us-opt-' + idx"
+            [attr.aria-selected]="u.username === usuarioActual()?.username"
+            [class.us-opcion--actual]="u.username === usuarioActual()?.username"
+            [class.us-opcion--activa]="indiceActivo() === idx"
+            (mouseenter)="indiceActivo.set(idx)"
+            (click)="elegir(u)"
+          >
+            <span
+              class="us-avatar us-avatar--sm"
+              [style.background]="obtenerColorAvatar(u.username)"
+              aria-hidden="true"
+            >
+              {{ obtenerIniciales(u) }}
+            </span>
+
+            <span class="us-opcion-texto">
+              <span class="us-opcion-linea">
+                <span class="us-opcion-nombre">{{ obtenerNombreCompleto(u) }}</span>
+                <span
+                  class="us-badge-rol"
+                  [class.us-badge-rol--gcm]="u.rolNombre === 'GCM'"
+                  [title]="u.rolDescripcion"
+                >
+                  {{ u.rolNombre }}
+                </span>
+              </span>
+              <span class="us-opcion-cm">{{ u.cmNombre }}</span>
+            </span>
+
+            <span class="us-opcion-meta">
+              @if (u.username === usuarioActual()?.username) {
+                <svg class="us-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4.5 10.5L8.2 14.2L15.5 6.8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              } @else if (idx < 4) {
+                <kbd class="us-kbd" aria-hidden="true">{{ idx + 1 }}</kbd>
+              }
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

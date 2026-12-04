@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles & Liquid Glass Design System (CU36) */
 * {
   margin: 0;
   padding: 0;
@@ -13,4 +13,589 @@ body {
 html, body {
   height: 100%;
   overflow: hidden;
+}
+
+/* ==========================================================================
+   1. DESIGN TOKENS — LIQUID GLASS (LIGHT MODE DEFAULT)
+   Solo variables CSS en :root; no alteran estilos nativos fuera de .lg-*
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  /* Tipografía */
+  --lg-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --lg-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Fondos y superficies translúcidas (WCAG AA contrast compliant) */
+  --lg-bg-canvas: #e8eef6;
+  --lg-surface: rgba(255, 255, 255, 0.78);
+  --lg-surface-elevated: rgba(255, 255, 255, 0.90);
+  --lg-surface-subtle: rgba(248, 250, 252, 0.72);
+  --lg-surface-hover: rgba(255, 255, 255, 0.96);
+  --lg-surface-active: rgba(219, 234, 254, 0.92);
+  --lg-surface-input: rgba(255, 255, 255, 0.88);
+  --lg-surface-solid-fallback: #f8fafd;
+  --lg-overlay-scrim: rgba(15, 23, 42, 0.42);
+
+  /* Bordes y reflejos especulares */
+  --lg-border: rgba(255, 255, 255, 0.85);
+  --lg-border-subtle: rgba(15, 23, 42, 0.12);
+  --lg-border-strong: rgba(29, 78, 216, 0.45);
+  --lg-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+  --lg-specular-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+
+  /* Jerarquía de texto (contraste AA >= 4.5:1 sobre cristal claro) */
+  --lg-text-primary: #0f172a;
+  --lg-text-secondary: #334155;
+  --lg-text-muted: #475569;
+  --lg-text-on-accent: #ffffff;
+
+  /* Acento principal (Azul institucional moderno) */
+  --lg-accent: #1d4ed8;
+  --lg-accent-hover: #1e40af;
+  --lg-accent-soft: rgba(29, 78, 216, 0.12);
+  --lg-accent-glow: rgba(37, 99, 235, 0.32);
+
+  /* Estados semánticos */
+  --lg-status-enviado-bg: rgba(217, 119, 6, 0.15);
+  --lg-status-enviado-text: #92400e;
+  --lg-status-enviado-border: rgba(217, 119, 6, 0.38);
+  --lg-status-enviado-dot: #f59e0b;
+
+  --lg-success-bg: rgba(22, 163, 74, 0.15);
+  --lg-success-text: #14532d;
+  --lg-success-border: rgba(22, 163, 74, 0.36);
+
+  --lg-warning-bg: rgba(234, 88, 12, 0.15);
+  --lg-warning-text: #9a3412;
+  --lg-warning-border: rgba(234, 88, 12, 0.35);
+
+  --lg-danger-bg: rgba(220, 38, 38, 0.15);
+  --lg-danger-text: #7f1d1d;
+  --lg-danger-border: rgba(220, 38, 38, 0.35);
+
+  /* Efectos de cristal */
+  --lg-blur: 20px;
+  --lg-blur-heavy: 28px;
+  --lg-saturate: 180%;
+
+  /* Radios */
+  --lg-radius-xs: 8px;
+  --lg-radius-sm: 12px;
+  --lg-radius-md: 16px;
+  --lg-radius-lg: 20px;
+  --lg-radius-xl: 24px;
+  --lg-radius-pill: 9999px;
+
+  /* Sombras en capas */
+  --lg-shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --lg-shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --lg-shadow-lg: 0 20px 48px -8px rgba(15, 23, 42, 0.18), 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  --lg-shadow-selected: 0 8px 24px -4px rgba(29, 78, 216, 0.22), 0 0 0 2px rgba(29, 78, 216, 0.45);
+
+  /* Espaciados */
+  --lg-space-1: 4px;
+  --lg-space-2: 8px;
+  --lg-space-3: 12px;
+  --lg-space-4: 16px;
+  --lg-space-5: 20px;
+  --lg-space-6: 24px;
+
+  /* Transiciones */
+  --lg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lg-duration-fast: 150ms;
+  --lg-duration-normal: 220ms;
+}
+
+/* ==========================================================================
+   2. DARK MODE TOKENS (prefers-color-scheme + manual [data-theme="dark"])
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lg-bg-canvas: #0b1120;
+    --lg-surface: rgba(15, 23, 42, 0.72);
+    --lg-surface-elevated: rgba(23, 35, 61, 0.84);
+    --lg-surface-subtle: rgba(15, 23, 42, 0.56);
+    --lg-surface-hover: rgba(30, 41, 59, 0.88);
+    --lg-surface-active: rgba(30, 58, 138, 0.52);
+    --lg-surface-input: rgba(15, 23, 42, 0.78);
+    --lg-surface-solid-fallback: #111827;
+    --lg-overlay-scrim: rgba(2, 6, 23, 0.68);
+
+    --lg-border: rgba(255, 255, 255, 0.14);
+    --lg-border-subtle: rgba(255, 255, 255, 0.08);
+    --lg-border-strong: rgba(96, 165, 250, 0.58);
+    --lg-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --lg-specular-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+
+    --lg-text-primary: #f8fafc;
+    --lg-text-secondary: #cbd5e1;
+    --lg-text-muted: #94a3b8;
+    --lg-text-on-accent: #ffffff;
+
+    --lg-accent: #3b82f6;
+    --lg-accent-hover: #2563eb;
+    --lg-accent-soft: rgba(59, 130, 246, 0.2);
+    --lg-accent-glow: rgba(59, 130, 246, 0.4);
+
+    --lg-status-enviado-bg: rgba(245, 158, 11, 0.18);
+    --lg-status-enviado-text: #fde68a;
+    --lg-status-enviado-border: rgba(245, 158, 11, 0.42);
+    --lg-status-enviado-dot: #fbbf24;
+
+    --lg-success-bg: rgba(34, 197, 94, 0.2);
+    --lg-success-text: #bbf7d0;
+    --lg-success-border: rgba(34, 197, 94, 0.45);
+
+    --lg-warning-bg: rgba(249, 115, 22, 0.2);
+    --lg-warning-text: #fed7aa;
+    --lg-warning-border: rgba(249, 115, 22, 0.45);
+
+    --lg-danger-bg: rgba(239, 68, 68, 0.22);
+    --lg-danger-text: #fecaca;
+    --lg-danger-border: rgba(239, 68, 68, 0.45);
+
+    --lg-shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+    --lg-shadow-md: 0 14px 36px -4px rgba(0, 0, 0, 0.55);
+    --lg-shadow-lg: 0 24px 52px -8px rgba(0, 0, 0, 0.68);
+    --lg-shadow-selected: 0 8px 26px -4px rgba(59, 130, 246, 0.35), 0 0 0 2px rgba(96, 165, 250, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  --lg-bg-canvas: #0b1120;
+  --lg-surface: rgba(15, 23, 42, 0.72);
+  --lg-surface-elevated: rgba(23, 35, 61, 0.84);
+  --lg-surface-subtle: rgba(15, 23, 42, 0.56);
+  --lg-surface-hover: rgba(30, 41, 59, 0.88);
+  --lg-surface-active: rgba(30, 58, 138, 0.52);
+  --lg-surface-input: rgba(15, 23, 42, 0.78);
+  --lg-surface-solid-fallback: #111827;
+  --lg-overlay-scrim: rgba(2, 6, 23, 0.68);
+
+  --lg-border: rgba(255, 255, 255, 0.14);
+  --lg-border-subtle: rgba(255, 255, 255, 0.08);
+  --lg-border-strong: rgba(96, 165, 250, 0.58);
+  --lg-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --lg-specular-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+
+  --lg-text-primary: #f8fafc;
+  --lg-text-secondary: #cbd5e1;
+  --lg-text-muted: #94a3b8;
+  --lg-text-on-accent: #ffffff;
+
+  --lg-accent: #3b82f6;
+  --lg-accent-hover: #2563eb;
+  --lg-accent-soft: rgba(59, 130, 246, 0.2);
+  --lg-accent-glow: rgba(59, 130, 246, 0.4);
+
+  --lg-status-enviado-bg: rgba(245, 158, 11, 0.18);
+  --lg-status-enviado-text: #fde68a;
+  --lg-status-enviado-border: rgba(245, 158, 11, 0.42);
+  --lg-status-enviado-dot: #fbbf24;
+
+  --lg-success-bg: rgba(34, 197, 94, 0.2);
+  --lg-success-text: #bbf7d0;
+  --lg-success-border: rgba(34, 197, 94, 0.45);
+
+  --lg-warning-bg: rgba(249, 115, 22, 0.2);
+  --lg-warning-text: #fed7aa;
+  --lg-warning-border: rgba(249, 115, 22, 0.45);
+
+  --lg-danger-bg: rgba(239, 68, 68, 0.22);
+  --lg-danger-text: #fecaca;
+  --lg-danger-border: rgba(239, 68, 68, 0.45);
+
+  --lg-shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --lg-shadow-md: 0 14px 36px -4px rgba(0, 0, 0, 0.55);
+  --lg-shadow-lg: 0 24px 52px -8px rgba(0, 0, 0, 0.68);
+  --lg-shadow-selected: 0 8px 26px -4px rgba(59, 130, 246, 0.35), 0 0 0 2px rgba(96, 165, 250, 0.65);
+}
+
+/* color-scheme acotado estrictamente al contenedor Liquid Glass */
+.lg-map-shell {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lg-map-shell {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] .lg-map-shell {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   3. REUSABLE LIQUID GLASS SURFACES & FALLBACKS
+   ========================================================================== */
+.lg-surface {
+  background: var(--lg-surface);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow-md), var(--lg-specular-top);
+  color: var(--lg-text-primary);
+}
+
+.lg-surface-elevated {
+  background: var(--lg-surface-elevated);
+  backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-saturate));
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow-lg), var(--lg-specular-top);
+  color: var(--lg-text-primary);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-surface,
+  .lg-surface-elevated {
+    background: var(--lg-surface-solid-fallback);
+  }
+}
+
+.lg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible accesible */
+.lg-focusable:focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 2px;
+}
+
+/* Skeleton shimmer */
+@keyframes lg-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.lg-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--lg-border-subtle) 25%,
+    var(--lg-border) 50%,
+    var(--lg-border-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: lg-shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--lg-radius-xs);
+}
+
+/* ==========================================================================
+   4. SCOPED LEAFLET LIQUID GLASS OVERRIDES (.lg-map-shell)
+   No afecta al mapa actual hasta activar .lg-map-shell en el Paso 5
+   ========================================================================== */
+.lg-map-shell .leaflet-container {
+  background: var(--lg-bg-canvas);
+}
+
+.lg-map-shell .leaflet-tile-pane {
+  transition: filter var(--lg-duration-normal) var(--lg-ease-out);
+}
+
+:root[data-theme="dark"] .lg-map-shell .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.75);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lg-map-shell .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.75);
+  }
+}
+
+.lg-map-shell .leaflet-popup-content-wrapper {
+  background: var(--lg-surface-elevated);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  color: var(--lg-text-primary);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-md);
+  box-shadow: var(--lg-shadow-md), var(--lg-specular-top);
+  font-family: var(--lg-font-sans);
+  padding: 2px;
+}
+
+.lg-map-shell .leaflet-popup-content {
+  margin: 12px 14px !important;
+  min-width: 210px;
+}
+
+.lg-map-shell .lg-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--lg-font-sans);
+  color: var(--lg-text-primary);
+}
+
+.lg-map-shell .lg-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 16px;
+}
+
+.lg-map-shell .lg-popup-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--lg-text-primary);
+}
+
+.lg-map-shell .lg-popup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--lg-radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--lg-status-enviado-bg);
+  color: var(--lg-status-enviado-text);
+  border: 1px solid var(--lg-status-enviado-border);
+}
+
+.lg-map-shell .lg-popup-route {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lg-text-secondary);
+}
+
+.lg-map-shell .lg-popup-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.74rem;
+  color: var(--lg-text-muted);
+  border-top: 1px solid var(--lg-border-subtle);
+  padding-top: 6px;
+}
+
+.lg-map-shell .lg-popup-coords {
+  font-family: var(--lg-font-mono);
+  font-size: 0.71rem;
+  color: var(--lg-accent);
+}
+
+.lg-map-shell .leaflet-popup-tip {
+  background: var(--lg-surface-elevated);
+  border: 1px solid var(--lg-border);
+}
+
+.lg-map-shell .leaflet-popup-close-button {
+  color: var(--lg-text-secondary) !important;
+  font-size: 18px !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50%;
+  transition: background var(--lg-duration-fast) var(--lg-ease-out);
+}
+
+.lg-map-shell .leaflet-popup-close-button:hover {
+  background: var(--lg-accent-soft);
+  color: var(--lg-text-primary) !important;
+}
+
+.lg-map-shell .lg-tooltip {
+  background: var(--lg-surface-elevated);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  color: var(--lg-text-primary);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-pill);
+  box-shadow: var(--lg-shadow-sm), var(--lg-specular-card);
+  font-family: var(--lg-font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.lg-map-shell .lg-tooltip::before {
+  border-top-color: var(--lg-border);
+}
+
+@media (hover: none) {
+  .lg-map-shell .lg-tooltip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .lg-map-shell .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 42px !important;
+    font-size: 20px !important;
+  }
+
+  .lg-map-shell .leaflet-control-attribution {
+    margin: 4px 0 0 0 !important;
+    padding: 2px 8px !important;
+    font-size: 10px !important;
+    max-width: calc(100vw - 170px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.lg-map-shell .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--lg-shadow-md) !important;
+  border-radius: var(--lg-radius-md) !important;
+  overflow: hidden;
+}
+
+.lg-map-shell .leaflet-control-zoom a {
+  background: var(--lg-surface-elevated) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  color: var(--lg-text-primary) !important;
+  border: 1px solid var(--lg-border) !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+  font-family: var(--lg-font-sans);
+  transition: background var(--lg-duration-fast) var(--lg-ease-out);
+}
+
+.lg-map-shell .leaflet-control-zoom a:hover {
+  background: var(--lg-surface-hover) !important;
+  color: var(--lg-accent) !important;
+}
+
+.lg-map-shell .leaflet-control-attribution {
+  background: var(--lg-surface) !important;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  color: var(--lg-text-muted) !important;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius-pill);
+  padding: 2px 10px !important;
+  margin: 0 12px 10px 0 !important;
+  font-family: var(--lg-font-sans);
+  font-size: 11px !important;
+  box-shadow: var(--lg-shadow-sm);
+}
+
+.lg-map-shell .leaflet-control-attribution a {
+  color: var(--lg-accent) !important;
+  text-decoration: none;
+}
+
+/* Pin Liquid Glass personalizado (L.divIcon) */
+.lg-map-shell .lg-marker-bolsin {
+  background: transparent !important;
+  border: none !important;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.lg-map-shell .lg-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-surface-elevated);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1.5px solid var(--lg-accent);
+  color: var(--lg-text-primary);
+  font-family: var(--lg-font-sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28), var(--lg-specular-card);
+  transform-origin: bottom center;
+  transition: transform var(--lg-duration-normal) var(--lg-ease-out),
+              background var(--lg-duration-fast) var(--lg-ease-out),
+              box-shadow var(--lg-duration-normal) var(--lg-ease-out);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lg-map-shell .lg-pin::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px 6px 0 6px;
+  border-style: solid;
+  border-color: var(--lg-accent) transparent transparent transparent;
+}
+
+.lg-map-shell .lg-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lg-status-enviado-dot);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+}
+
+.lg-map-shell .lg-pin:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+@keyframes lg-pin-pulse {
+  0% {
+    box-shadow: 0 10px 26px var(--lg-accent-glow), 0 0 0 0 rgba(59, 130, 246, 0.45);
+  }
+  70% {
+    box-shadow: 0 10px 26px var(--lg-accent-glow), 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 10px 26px var(--lg-accent-glow), 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.lg-map-shell .lg-pin.seleccionado {
+  background: var(--lg-accent);
+  color: var(--lg-text-on-accent);
+  border-color: #ffffff;
+  transform: translateY(-4px) scale(1.12);
+  box-shadow: 0 10px 26px var(--lg-accent-glow), 0 0 0 4px var(--lg-accent-soft);
+  animation: lg-pin-pulse 2s ease-out infinite;
+  z-index: 900;
+}
+
+.lg-map-shell .lg-pin.seleccionado .lg-pin-dot {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.lg-map-shell .lg-pin.seleccionado::after {
+  border-top-color: var(--lg-accent);
+}
+
+/* ==========================================================================
+   5. REDUCED MOTION SUPPORT (acotado a elementos Liquid Glass)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .lg-map-shell,
+  .lg-map-shell *,
+  .lg-map-shell *::before,
+  .lg-map-shell *::after,
+  .lg-surface,
+  .lg-surface-elevated,
+  .lg-skeleton {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

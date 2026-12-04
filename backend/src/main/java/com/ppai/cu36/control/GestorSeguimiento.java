@@ -38,6 +38,7 @@ public class GestorSeguimiento {
     private List<BolsinLocalizacion> posicionBolsin;
 
     public ConsultaSeguimientoResponse crearConsultaSeguimiento() {
+        limpiarEstado();
         this.nombreCMUsuarioLogueado = buscarNombreCMUsuarioOrigen();
         if (this.nombreCMUsuarioLogueado == null) {
             return new ConsultaSeguimientoResponse("No hay sesión activa.");
@@ -179,6 +180,22 @@ public class GestorSeguimiento {
     }
 
     private void finCU() {
+    }
+
+    /**
+     * Método auxiliar de demostración (fuera del diagrama de secuencia del CU36).
+     * Limpia el estado interno del gestor al cambiar de usuario en memoria o iniciar una nueva consulta.
+     */
+    public void limpiarEstado() {
+        this.bolsinesEnviados = null;
+        this.bolsinSeleccionado = null;
+        this.CMDestino = null;
+        this.CMOrigen = null;
+        this.fechaHoraActual = null;
+        this.nombreCMUsuarioLogueado = null;
+        this.numeroBolsin = 0;
+        this.numeroPrecinto = 0;
+        this.posicionBolsin = null;
     }
 
     private String buscarDireccionCorreo(int numeroBolsin) {

@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ConsultaSeguimientoResponse, ConfirmarEmailRequest } from '../models/bolsin.model';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import {
+  ConsultaSeguimientoResponse,
+  ConfirmarEmailRequest,
+  UsuarioDemoDTO
+} from '../models/bolsin.model';
 
 @Injectable({
   providedIn: 'root'
@@ -9,6 +14,7 @@ import { ConsultaSeguimientoResponse, ConfirmarEmailRequest } from '../models/bo
 export class SeguimientoService {
 
   private readonly API_URL = '/api/seguimiento';
+  private readonly DEMO_API_URL = '/api/demo';
 
   constructor(private http: HttpClient) {}
 
@@ -26,6 +32,44 @@ export class SeguimientoService {
     const body: ConfirmarEmailRequest = { confirma };
     return this.http.post<ConsultaSeguimientoResponse>(
       `${this.API_URL}/confirmar-email/${numeroBolsin}`, body
+    );
+  }
+
+  obtenerUsuariosDemo(): Observable<UsuarioDemoDTO[]> {
+    return this.http.get<UsuarioDemoDTO[]>(`${this.DEMO_API_URL}/usuarios`).pipe(
+      catchError((err: HttpErrorResponse) =>
+        throwError(() => new Error(
+          err.error && typeof err.error === 'string'
+            ? err.error
+            : 'No se pudo obtener la lista de usuarios de demostración.'
+        ))
+      )
+    );
+  }
+
+  obtenerSesionActual(): Observable<UsuarioDemoDTO | null> {
+    return this.http.get<UsuarioDemoDTO | null>(`${this.DEMO_API_URL}/sesion`).pipe(
+      catchError((err: HttpErrorResponse) =>
+        throwError(() => new Error(
+          err.error && typeof err.error === 'string'
+            ? err.error
+            : 'No se pudo consultar la sesión activa del usuario.'
+        ))
+      )
+    );
+  }
+
+  cambiarUsuarioDemo(username: string): Observable<UsuarioDemoDTO> {
+    return this.http.post<UsuarioDemoDTO>(
+      `${this.DEMO_API_URL}/login/${encodeURIComponent(username)}`, {}
+    ).pipe(
+      catchError((err: HttpErrorResponse) =>
+        throwError(() => new Error(
+          err.error && typeof err.error === 'string'
+            ? err.error
+            : `No se pudo cambiar al usuario "${username}".`
+        ))
+      )
     );
   }
 }

@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  font-family: var(--lg-font-sans);
+}
+
+.bc-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--lg-radius-md);
+  background: var(--lg-surface-subtle);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow-sm), var(--lg-specular-card);
+  color: var(--lg-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--lg-duration-fast) var(--lg-ease-out),
+              background var(--lg-duration-fast) var(--lg-ease-out),
+              border-color var(--lg-duration-fast) var(--lg-ease-out),
+              box-shadow var(--lg-duration-normal) var(--lg-ease-out);
+}
+
+.bc-card:hover {
+  background: var(--lg-surface-hover);
+  border-color: var(--lg-border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--lg-shadow-md), var(--lg-specular-card);
+}
+
+.bc-card:active {
+  transform: translateY(0);
+}
+
+.bc-card--seleccionado {
+  background: var(--lg-surface-active);
+  border-color: var(--lg-accent);
+  box-shadow: var(--lg-shadow-selected);
+}
+
+.bc-fila-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bc-identidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bc-numero {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--lg-text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bc-precinto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--lg-radius-xs);
+  background: var(--lg-surface-subtle);
+  border: 1px solid var(--lg-border-subtle);
+  font-family: var(--lg-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--lg-text-secondary);
+}
+
+.bc-precinto svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--lg-text-muted);
+}
+
+.bc-badge-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--lg-radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--lg-status-enviado-bg);
+  color: var(--lg-status-enviado-text);
+  border: 1px solid var(--lg-status-enviado-border);
+  flex-shrink: 0;
+}
+
+.bc-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lg-status-enviado-dot);
+}
+
+.bc-ruta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.bc-cm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-cm--origen {
+  color: var(--lg-text-secondary);
+  font-weight: 500;
+}
+
+.bc-cm--destino {
+  color: var(--lg-text-primary);
+  font-weight: 600;
+}
+
+.bc-flecha {
+  width: 14px;
+  height: 14px;
+  color: var(--lg-accent);
+  flex-shrink: 0;
+}
+
+.bc-fila-inferior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.bc-gps-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lg-text-muted);
+  font-weight: 500;
+}
+
+.bc-gps-ok svg {
+  width: 13px;
+  height: 13px;
+  color: var(--lg-accent);
+  flex-shrink: 0;
+}
+
+.bc-sin-gps {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-warning-bg);
+  color: var(--lg-warning-text);
+  border: 1px solid var(--lg-warning-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.bc-sin-gps svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}

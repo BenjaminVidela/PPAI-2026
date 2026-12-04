@@ -1,0 +1,151 @@
+@if (bolsin(); as b) {
+  <section
+    class="bd-panel lg-surface-elevated"
+    aria-label="Detalle del bolsín seleccionado"
+  >
+    <div class="bd-header">
+      <div class="bd-titulo-bloque">
+        <div class="bd-titulo-row">
+          <h2 class="bd-titulo">Bolsín #{{ b.numeroBolsin }}</h2>
+          <span class="bd-badge-estado">
+            <span class="bd-badge-dot" aria-hidden="true"></span>
+            Enviado
+          </span>
+        </div>
+        <span class="bd-precinto">Precinto {{ b.numeroPrecinto }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="bd-btn-cerrar lg-focusable"
+        aria-label="Cerrar panel de detalle"
+        (click)="cerrar.emit()"
+      >
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="bd-ruta-card">
+      <div class="bd-ruta-nodo">
+        <span class="bd-ruta-etiqueta">Origen</span>
+        <span class="bd-ruta-valor">{{ b.cmOrigenNombre || 'Sin origen' }}</span>
+      </div>
+
+      <svg class="bd-ruta-flecha" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M4 10H16M16 10L11.5 5.5M16 10L11.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <div class="bd-ruta-nodo">
+        <span class="bd-ruta-etiqueta">Destino</span>
+        <span class="bd-ruta-valor bd-ruta-valor--destino">{{ b.cmDestinoNombre }}</span>
+      </div>
+    </div>
+
+    <div class="bd-datos">
+      @if (tieneGps()) {
+        <div class="bd-dato-row">
+          <span class="bd-dato-label">Coordenadas GPS</span>
+          <span class="bd-dato-valor bd-coords">
+            {{ b.latitud | number:'1.4-4' }}, {{ b.longitud | number:'1.4-4' }}
+          </span>
+        </div>
+
+        <div class="bd-dato-row">
+          <span class="bd-dato-label">Última actualización</span>
+          <span class="bd-dato-valor">{{ b.fechaHoraActualizacion || 'Sin registro' }}</span>
+        </div>
+      } @else {
+        <div class="bd-alerta-gps" role="status">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M9 2.5L16 15H2L9 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M9 7V10.2M9 12.6H9.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Sin señal GPS registrada para este bolsín.</span>
+        </div>
+      }
+    </div>
+
+    <!-- Confirmación integrada de envío de email (colapsable suavemente) -->
+    <div
+      class="bd-confirm-collapse"
+      [class.bd-confirm-collapse--abierta]="confirmacionAbierta()"
+      [attr.aria-hidden]="!confirmacionAbierta()"
+    >
+      <div class="bd-confirm-inner">
+        <div
+          class="bd-confirm-box"
+          role="group"
+          aria-labelledby="bd-confirm-titulo"
+        >
+          <div class="bd-confirm-head">
+            <svg class="bd-confirm-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="15" height="11" rx="2.2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M3.5 5.8L10 10.6L16.5 5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3 id="bd-confirm-titulo" class="bd-confirm-titulo">Notificar GCM Destino</h3>
+          </div>
+
+          <p class="bd-confirm-texto">
+            ¿Desea enviar la ubicación actual del bolsín
+            <strong>#{{ b.numeroBolsin }}</strong>
+            al GCM de <strong>{{ b.cmDestinoNombre }}</strong>?
+          </p>
+
+          <div class="bd-confirm-acciones">
+            <button
+              #btnConfirmar
+              type="button"
+              class="bd-btn-confirmar lg-focusable"
+              [attr.tabindex]="confirmacionAbierta() ? 0 : -1"
+              (click)="confirmarEmail.emit(true)"
+            >
+              Sí, enviar email
+            </button>
+            <button
+              type="button"
+              class="bd-btn-cancelar lg-focusable"
+              [attr.tabindex]="confirmacionAbierta() ? 0 : -1"
+              (click)="confirmarEmail.emit(false)"
+            >
+              No, gracias
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (tieneGps() || !confirmacionAbierta()) {
+      <div class="bd-acciones">
+        @if (tieneGps()) {
+          <button
+            type="button"
+            class="bd-btn-secundario lg-focusable"
+            (click)="centrarEnMapa.emit(b)"
+          >
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6" />
+              <path d="M9 2.5V5M9 13V15.5M2.5 9H5M13 9H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            Centrar
+          </button>
+        }
+
+        @if (!confirmacionAbierta()) {
+          <button
+            type="button"
+            class="bd-btn-primario lg-focusable"
+            (click)="notificarGcm.emit(b)"
+          >
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="2.2" y="4" width="13.6" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M3 5L9 9.5L15 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Notificar al GCM destino
+          </button>
+        }
+      </div>
+    }
+  </section>
+}

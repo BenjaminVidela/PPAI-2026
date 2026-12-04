@@ -1,151 +1,135 @@
-<div class="pantalla-seguimiento">
+<div
+  class="pantalla-seguimiento lg-map-shell"
+  [class.sheet-minima]="sheetEstadoMovil === 'minima'"
+  [class.sheet-media]="sheetEstadoMovil === 'media'"
+  [class.sheet-expandida]="sheetEstadoMovil === 'expandida'"
+  [class.con-detalle]="mostrarDetalle && bolsinSeleccionado !== null"
+>
+  <!-- Mapa a pantalla completa siempre montado en el DOM -->
+  <div id="mapa" class="mapa-fondo" aria-label="Mapa de seguimiento de bolsines"></div>
 
-  <div class="header">
-    <h1>Seguimiento de Bolsines</h1>
-
-    <div class="header-acciones">
-      @if (nombreUsuarioLogueado && nombreCMUsuarioLogueado) {
-        <span class="badge-usuario">
-          👤 {{ nombreUsuarioLogueado }} ({{ nombreCMUsuarioLogueado }})
-        </span>
-      }
-
-      <button class="btn-recargar" (click)="opcionConsultarSeguimiento()" [disabled]="cargando">
-        {{ cargando ? 'Cargando...' : '↻ Actualizar' }}
-      </button>
-    </div>
+  <!-- Header flotante -->
+  <div class="capa-header">
+    <app-header-glass
+      [usuarioActual]="usuarioActual"
+      [usuarios]="usuariosDemo"
+      [cargando]="cargando"
+      [cambiandoUsuario]="cambiandoUsuario"
+      [temaOscuro]="temaOscuro"
+      (seleccionarUsuario)="onSeleccionarUsuario($event)"
+      (alternarTema)="onAlternarTema()"
+      (actualizar)="opcionConsultarSeguimiento()"
+    />
   </div>
 
-  @if (error) {
-    <div class="alerta-error">
-      <strong>⚠</strong> {{ error }}
-    </div>
-  }
+  <!-- Toasts Liquid Glass auto-descartables (máximo 3 apilados) -->
+  @if (toasts.length > 0) {
+    <div class="capa-toasts" aria-label="Notificaciones">
+      @for (toast of toasts; track toast.id) {
+        <div
+          class="toast-glass lg-surface-elevated"
+          [class.toast-glass--exito]="toast.tipo === 'exito'"
+          [class.toast-glass--error]="toast.tipo === 'error'"
+          [class.toast-glass--info]="toast.tipo === 'info'"
+          [attr.role]="toast.tipo === 'error' ? 'alert' : 'status'"
+          [attr.aria-live]="toast.tipo === 'error' ? 'assertive' : 'polite'"
+          aria-atomic="true"
+          (mouseenter)="pausarToast(toast.id)"
+          (mouseleave)="reanudarToast(toast.id, $event)"
+          (focusin)="pausarToast(toast.id)"
+          (focusout)="reanudarToast(toast.id, $event)"
+        >
+          <span class="toast-icono" aria-hidden="true">
+            @if (toast.tipo === 'exito') {
+              <svg viewBox="0 0 18 18" fill="none">
+                <path d="M4 9.5L7.4 12.8L14 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            } @else if (toast.tipo === 'error') {
+              <svg viewBox="0 0 18 18" fill="none">
+                <path d="M9 2.6L15.8 14.8H2.2L9 2.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M9 6.8V10M9 12.4H9.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.6" />
+                <path d="M9 8.2V12.2M9 5.8H9.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            }
+          </span>
 
-  @if (realizacionExitosaDelCU) {
-    <div class="alerta-exito">
-      <strong>✓</strong> {{ realizacionExitosaDelCU }}
-    </div>
-  }
+          <span class="toast-mensaje">{{ toast.mensaje }}</span>
 
-  @if (cargando) {
-    <div class="cargando">
-      <div class="spinner"></div>
-      <p>Consultando GPS y cargando posiciones...</p>
-    </div>
-  }
-
-  @if (!cargando && posicionBolsin.length === 0 && !error) {
-    <div class="sin-bolsines">
-      No hay bolsines en estado <strong>Enviado</strong> para su comisión médica.
-    </div>
-  }
-
-  <div class="contenido-principal" [class.oculto]="cargando || posicionBolsin.length === 0">
-
-    <div class="panel-lista">
-      <div class="filtros">
-        <h3>Bolsines Enviados ({{ bolsinesFiltrados.length }})</h3>
-
-        <input
-          type="text"
-          placeholder="Filtrar por precinto..."
-          (input)="actualizarFiltros('precinto', $any($event.target).value)"
-          class="input-filtro"
-        />
-
-        <input
-          type="text"
-          placeholder="Filtrar por CM destino..."
-          (input)="actualizarFiltros('cm', $any($event.target).value)"
-          class="input-filtro"
-        />
-      </div>
-
-      <div class="lista-bolsines">
-        @for (bolsin of bolsinesFiltrados; track bolsin.numeroBolsin) {
-          <div
-            class="card-bolsin"
-            [class.seleccionado]="bolsinSeleccionado?.numeroBolsin === bolsin.numeroBolsin"
-            (click)="tomarSeleccionBolsin(bolsin)"
+          <button
+            type="button"
+            class="toast-cerrar lg-focusable"
+            aria-label="Cerrar notificación"
+            (click)="cerrarToast(toast.id)"
           >
-            <div class="card-header">
-              <span class="numero-bolsin">Bolsín #{{ bolsin.numeroBolsin }}</span>
-              <span class="badge-enviado">Enviado</span>
-            </div>
-
-            <div class="card-body">
-              <div class="dato">
-                <span class="label">Precinto:</span>
-                <span>{{ bolsin.numeroPrecinto }}</span>
-              </div>
-
-              <div class="dato">
-                <span class="label">Origen:</span>
-                <span class="cm-origen">{{ bolsin.cmOrigenNombre || 'N/D' }}</span>
-              </div>
-
-              <div class="dato">
-                <span class="label">Destino:</span>
-                <span>{{ bolsin.cmDestinoNombre }}</span>
-              </div>
-
-              @if (bolsin.latitud && bolsin.longitud) {
-                <div class="dato">
-                  <span class="label">GPS:</span>
-                  <span class="gps-coords">
-                    {{ bolsin.latitud | number:'1.4-4' }},
-                    {{ bolsin.longitud | number:'1.4-4' }}
-                  </span>
-                </div>
-
-                <div class="dato">
-                  <span class="label">Actualizado:</span>
-                  <span class="fecha-hora">{{ bolsin.fechaHoraActualizacion }}</span>
-                </div>
-              } @else {
-                <div class="sin-gps">⚠ Sin señal GPS</div>
-              }
-            </div>
-          </div>
-        }
-
-        @if (bolsinesFiltrados.length === 0 && posicionBolsin.length > 0) {
-          <div class="sin-resultados">
-            No hay bolsines que coincidan con el filtro.
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="panel-mapa">
-      <div id="mapa"></div>
-      <p class="ayuda-mapa">
-        Haga clic en un marcador o en un bolsín de la lista para seleccionarlo.
-      </p>
-    </div>
-  </div>
-
-  @if (confirmacionEmail && bolsinSeleccionado) {
-    <div class="overlay">
-      <div class="dialogo">
-        <h3>Notificar GCM Destino</h3>
-        <p>
-          ¿Desea enviar la ubicación actual del bolsín
-          <strong>#{{ bolsinSeleccionado.numeroBolsin }}</strong>
-          al GCM de <strong>{{ bolsinSeleccionado.cmDestinoNombre }}</strong>?
-        </p>
-
-        <div class="dialogo-acciones">
-          <button class="btn-confirmar" (click)="tomarConfirmacionEmail(true)">
-            Sí, enviar email
-          </button>
-          <button class="btn-cancelar" (click)="tomarConfirmacionEmail(false)">
-            No, gracias
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
           </button>
         </div>
-      </div>
+      }
     </div>
   }
 
+  <!-- Panel lateral izquierdo flotante -->
+  <div class="capa-sidebar" [class.capa-sidebar--colapsado]="panelColapsado">
+    <app-sidebar-panel
+      [bolsines]="bolsinesFiltrados"
+      [totalBolsines]="posicionBolsin.length"
+      [bolsinSeleccionado]="bolsinSeleccionado"
+      [detalleAbierto]="mostrarDetalle && bolsinSeleccionado !== null"
+      [filtros]="filtros"
+      [cmDestinosDisponibles]="cmDestinosDisponibles"
+      [fechasDisponibles]="fechasDisponibles"
+      [usuarioActual]="usuarioActual"
+      [nombreCMOrigen]="nombreCMUsuarioLogueado"
+      [cargando]="cargando"
+      [colapsado]="panelColapsado"
+      [mensajeError]="mensajeSinBolsines || error"
+      (filtrosCambio)="onFiltrosCambio($event)"
+      (limpiarFiltros)="limpiarFiltros()"
+      (seleccionarBolsin)="tomarSeleccionBolsin($event)"
+      (toggleColapsar)="onToggleColapsarPanel()"
+      (solicitarCambioUsuario)="onSolicitarCambioUsuario()"
+      (sheetEstadoCambio)="onSheetEstadoMovilCambio($event)"
+    />
+  </div>
+
+  <!-- Panel de detalle flotante con confirmación integrada -->
+  @if (mostrarDetalle && bolsinSeleccionado) {
+    <div class="capa-detalle">
+      <app-bolsin-detail
+        [bolsin]="bolsinSeleccionado"
+        [confirmacionAbierta]="confirmacionEmail"
+        (cerrar)="onCerrarDetalle()"
+        (notificarGcm)="onNotificarDesdeDetalle($event)"
+        (confirmarEmail)="tomarConfirmacionEmail($event)"
+        (centrarEnMapa)="onCentrarEnMapa($event)"
+      />
+    </div>
+  }
+
+  <!-- Leyenda flotante de estados (escalable) -->
+  <aside
+    class="capa-leyenda lg-surface"
+    [class.capa-leyenda--colapsado]="panelColapsado"
+    aria-label="Leyenda de estados de bolsines"
+  >
+    <span class="leyenda-titulo">Estados</span>
+    <ul class="leyenda-lista">
+      @for (estado of estadosLeyenda; track estado.clave) {
+        <li class="leyenda-item">
+          <span
+            class="leyenda-dot"
+            [style.background]="estado.colorCss"
+            aria-hidden="true"
+          ></span>
+          <span class="leyenda-label">{{ estado.etiqueta }}</span>
+        </li>
+      }
+    </ul>
+  </aside>
 </div>

@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @Repository
@@ -91,5 +92,9 @@ public class DataRepository {
                 .filter(u -> u.getNombre().equals(username))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public List<Usuario> getAllUsuarios() {
+        return Collections.unmodifiableList(usuarios);
     }
 }

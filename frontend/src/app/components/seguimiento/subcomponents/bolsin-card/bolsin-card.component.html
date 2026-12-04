@@ -1,0 +1,54 @@
+<button
+  type="button"
+  class="bc-card lg-focusable"
+  [class.bc-card--seleccionado]="seleccionado()"
+  [attr.aria-pressed]="seleccionado()"
+  [attr.aria-label]="'Bolsín número ' + bolsin().numeroBolsin + ', precinto ' + bolsin().numeroPrecinto + ', de ' + (bolsin().cmOrigenNombre || 'Sin origen') + ' a ' + bolsin().cmDestinoNombre"
+  (click)="onSeleccionar()"
+>
+  <div class="bc-fila-superior">
+    <div class="bc-identidad">
+      <span class="bc-numero">Bolsín #{{ bolsin().numeroBolsin }}</span>
+      <span class="bc-precinto" title="Número de precinto">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="3" y="7" width="10" height="7" rx="1.8" stroke="currentColor" stroke-width="1.4" />
+          <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        {{ bolsin().numeroPrecinto }}
+      </span>
+    </div>
+
+    <span class="bc-badge-estado">
+      <span class="bc-badge-dot" aria-hidden="true"></span>
+      Enviado
+    </span>
+  </div>
+
+  <div class="bc-ruta">
+    <span class="bc-cm bc-cm--origen">{{ bolsin().cmOrigenNombre || 'Sin origen' }}</span>
+    <svg class="bc-flecha" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8H13M13 8L9.5 4.5M13 8L9.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="bc-cm bc-cm--destino">{{ bolsin().cmDestinoNombre }}</span>
+  </div>
+
+  <div class="bc-fila-inferior">
+    @if (tieneGps()) {
+      <span class="bc-gps-ok">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4" />
+          <path d="M8 4.8V8L10.3 9.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        {{ horaActualizacion() }}
+      </span>
+    } @else {
+      <span class="bc-sin-gps">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 2.5L14 13H2L8 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M8 6.5V9.2M8 11.2H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        Sin señal GPS
+      </span>
+    }
+  </div>
+</button>
