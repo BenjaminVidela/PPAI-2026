@@ -11,8 +11,10 @@ services:
       POSTGRES_DB: ppai_cu36
       POSTGRES_USER: ppai
       POSTGRES_PASSWORD: ppai
+    # Se publica en el puerto 5433 de la PC para no chocar con un PostgreSQL
+    # instalado localmente (que suele usar el 5432).
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - ppai_pgdata:/var/lib/postgresql/data
     healthcheck:

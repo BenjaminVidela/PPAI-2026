@@ -10,13 +10,14 @@ En la carpeta raíz del proyecto (donde está `docker-compose.yml`) ejecutar:
 docker compose up -d
 ```
 
-Esto levanta un PostgreSQL 16 en `localhost:5432` con:
+Esto levanta un PostgreSQL 16 en `localhost:5433` con:
 
 | Dato | Valor |
 |---|---|
 | Base de datos | `ppai_cu36` |
 | Usuario | `ppai` |
 | Contraseña | `ppai` |
+| Puerto en la PC | `5433` (para no chocar con un PostgreSQL instalado en Windows, que usa el 5432) |
 
 Para verificar que está corriendo: `docker compose ps` (debe figurar como *healthy*).
 

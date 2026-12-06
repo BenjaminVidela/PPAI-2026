@@ -42,7 +42,7 @@ modificaron: el `GestorSeguimiento` obtiene los bolsines de la base de datos y l
 `backend/src/main/resources/application.properties`:
 
 ```
-spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/ppai_cu36}
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5433/ppai_cu36}
 spring.datasource.username=${DB_USER:ppai}
 spring.datasource.password=${DB_PASSWORD:ppai}
 ```
