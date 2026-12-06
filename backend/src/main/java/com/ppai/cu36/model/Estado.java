@@ -1,9 +1,18 @@
 package com.ppai.cu36.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "estado")
 public class Estado {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String ambito;
     private String descripcion;
+    @Column(nullable = false)
     private String nombre;
 
     public Estado() {}
@@ -21,6 +30,7 @@ public class Estado {
         return "Enviado".equalsIgnoreCase(nombre);
     }
 
+    public Long getId() { return id; }
     public String getAmbito() { return ambito; }
     public String getDescripcion() { return descripcion; }
     public String getNombre() { return nombre; }

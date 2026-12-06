@@ -1,14 +1,27 @@
 package com.ppai.cu36.model;
 
+import jakarta.persistence.*;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
 import java.util.List;
 
+@Entity
+@Table(name = "comision_medica")
 public class ComisionMedica {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
     private String codigo;
     private String nombre;
     private String email;
     private String direccion;
     private String telefono;
+    @OneToMany(mappedBy = "cm", fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SUBSELECT)
     private List<Empleado> empleados;
 
     public ComisionMedica() {}
@@ -29,6 +42,7 @@ public class ComisionMedica {
                 .orElse(null);
     }
 
+    public Long getId() { return id; }
     public String getNombre() { return nombre; }
     public String getCodigo() { return codigo; }
     public String getEmail() { return email; }

@@ -1,0 +1,25 @@
+# Base de datos PostgreSQL para el CU36 - Consultar seguimiento de bolsines
+# Uso:  docker compose up -d     (levanta la base)
+#       docker compose down      (la detiene, los datos se conservan en el volumen)
+#       docker compose down -v   (la detiene y BORRA los datos)
+services:
+  postgres:
+    image: postgres:16
+    container_name: ppai-cu36-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ppai_cu36
+      POSTGRES_USER: ppai
+      POSTGRES_PASSWORD: ppai
+    ports:
+      - "5432:5432"
+    volumes:
+      - ppai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ppai -d ppai_cu36"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ppai_pgdata:

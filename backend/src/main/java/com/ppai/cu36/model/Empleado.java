@@ -1,11 +1,23 @@
 package com.ppai.cu36.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "empleado")
 public class Empleado {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String nombre;
     private String apellido;
     private String email;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "comision_medica_id")
     private ComisionMedica cm;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "rol_id")
     private Rol rol;
 
     public Empleado() {}
@@ -17,6 +29,8 @@ public class Empleado {
         this.cm = cm;
         this.rol = rol;
     }
+
+    public Long getId() { return id; }
 
     public boolean sosGCM() {
         return rol != null && rol.esGCM();

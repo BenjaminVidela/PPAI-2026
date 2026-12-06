@@ -1,5 +1,34 @@
 # Tutorial de Prueba — CU36 Seguimiento de Bolsines
 
+## 0. Levantar la base de datos (PostgreSQL con Docker)
+
+Requisito: tener **Docker Desktop** instalado y abierto.
+
+En la carpeta raíz del proyecto (donde está `docker-compose.yml`) ejecutar:
+
+```
+docker compose up -d
+```
+
+Esto levanta un PostgreSQL 16 en `localhost:5432` con:
+
+| Dato | Valor |
+|---|---|
+| Base de datos | `ppai_cu36` |
+| Usuario | `ppai` |
+| Contraseña | `ppai` |
+
+Para verificar que está corriendo: `docker compose ps` (debe figurar como *healthy*).
+
+La primera vez que arranca el backend, Hibernate crea las tablas a partir de las entidades
+y `DataSeeder` carga los datos de prueba (comisiones médicas, empleados, usuarios, estados,
+bolsines y sus cambios de estado). Las siguientes veces los datos ya están en la base.
+
+- Detener la base: `docker compose down` (los datos se conservan).
+- Borrar la base y volver a cargar los datos de prueba: `docker compose down -v` y luego `docker compose up -d`.
+
+---
+
 ## 1. Arrancar el backend
 
 Abrir una terminal en `backend` y ejecutar:

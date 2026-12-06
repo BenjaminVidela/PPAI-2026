@@ -1,6 +1,14 @@
 package com.ppai.cu36.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "rol")
 public class Rol {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String nombre;
     private String descripcion;
@@ -11,6 +19,8 @@ public class Rol {
         this.nombre = nombre;
         this.descripcion = descripcion;
     }
+
+    public Long getId() { return id; }
 
     public boolean esGCM() {
         return "GCM".equalsIgnoreCase(nombre);
