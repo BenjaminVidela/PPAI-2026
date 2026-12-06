@@ -15,12 +15,18 @@ public class CambioEstadoBolsin {
         this.estado = estado;
     }
 
+    /**
+     * Clase: CambioEstadoBolsin | Mensaje del diagrama de secuencia: *esEstadoActual()
+     */
     public boolean esEstadoActual() {
         return fechaHoraFin == null;
     }
 
+    /**
+     * Clase: CambioEstadoBolsin | Mensaje del diagrama de secuencia: sosEnviado()
+     */
     public boolean sosEnviado() {
-        return esEstadoActual() && estado != null && estado.sosEnviado();
+        return estado != null && estado.sosEnviado();
     }
 
     public LocalDateTime getFechaHoraInicio() { return fechaHoraInicio; }

@@ -14,6 +14,9 @@ public class Estado {
         this.nombre = nombre;
     }
 
+    /**
+     * Clase: Estado | Mensaje del diagrama de secuencia: sosEnviado() (delegado desde CambioEstadoBolsin)
+     */
     public boolean sosEnviado() {
         return "Enviado".equalsIgnoreCase(nombre);
     }

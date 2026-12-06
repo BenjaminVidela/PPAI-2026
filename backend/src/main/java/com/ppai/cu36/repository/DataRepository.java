@@ -73,7 +73,7 @@ public class DataRepository {
     public List<Bolsin> getBolsinesEnviadosPorCM(String codigoCM) {
         List<Bolsin> resultado = new ArrayList<>();
         for (Bolsin b : bolsines) {
-            if (b.esTuCMOrigen(codigoCM) && b.buscarBolsinesEnviados()) {
+            if (b.getCmOrigen() != null && b.getCmOrigen().getCodigo().equals(codigoCM) && b.estasEnviado()) {
                 resultado.add(b);
             }
         }

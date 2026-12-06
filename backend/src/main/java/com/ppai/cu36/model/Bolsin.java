@@ -7,6 +7,7 @@ public class Bolsin {
 
     private LocalDate fecha;
     private int numeroBolsin;
+    // Nota: en el diagrama de clases figura como String, se conserva int para mantener compatibilidad con DTO y frontend
     private int numeroPrecinto;
     private double peso;
     private ComisionMedica cmOrigen;
@@ -27,27 +28,65 @@ public class Bolsin {
         this.cambiosEstado = cambiosEstado;
     }
 
-    public boolean esTuCMOrigen(String codigoCM) {
-        return cmOrigen != null && cmOrigen.getCodigo().equals(codigoCM);
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: sonTusParametros(cmOrigen) : boolean
+     */
+    public boolean sonTusParametros(ComisionMedica cmOrigen) {
+        return esTuCMOrigen(cmOrigen) && estasEnviado();
     }
 
-    public boolean buscarBolsinesEnviados() {
-        if (cambiosEstado == null) return false;
-        return cambiosEstado.stream().anyMatch(CambioEstadoBolsin::sosEnviado);
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: esTuCMOrigen(cmOrigen)
+     */
+    public boolean esTuCMOrigen(ComisionMedica cm) {
+        return cmOrigen != null
+                && cm != null
+                && cmOrigen.getCodigo() != null
+                && cmOrigen.getCodigo().equals(cm.getCodigo());
     }
 
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: estasEnviado()
+     */
+    public boolean estasEnviado() {
+        if (cambiosEstado == null) {
+            return false;
+        }
+        for (CambioEstadoBolsin ce : cambiosEstado) {
+            if (ce.esEstadoActual()) {
+                return ce.sosEnviado();
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: obtenerCMDestino()
+     */
     public ComisionMedica obtenerCMDestino() {
         return cmDestino;
     }
 
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia del análisis: buscarDireccionCorreo()
+     */
     public String buscarDireccionCorreo() {
         if (cmDestino == null) return null;
         Empleado gcm = cmDestino.buscarGerente();
         return gcm != null ? gcm.getEmail() : cmDestino.getEmail();
     }
 
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: getNumeroBolsin()
+     */
     public int getNumeroBolsin() { return numeroBolsin; }
+
+    /**
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: getNumeroPrecinto()
+     * Nota: en el diagrama devuelve String, se conserva int para no romper BolsinDTO ni el frontend.
+     */
     public int getNumeroPrecinto() { return numeroPrecinto; }
+
     public LocalDate getFecha() { return fecha; }
     public double getPeso() { return peso; }
     public ComisionMedica getCmOrigen() { return cmOrigen; }
