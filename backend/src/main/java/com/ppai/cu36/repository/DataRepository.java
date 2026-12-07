@@ -4,7 +4,6 @@ import com.ppai.cu36.model.Bolsin;
 import com.ppai.cu36.model.Usuario;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,16 +25,6 @@ public class DataRepository {
 
     public List<Bolsin> getAllBolsines() {
         return bolsinRepository.findAll();
-    }
-
-    public List<Bolsin> getBolsinesEnviadosPorCM(String codigoCM) {
-        List<Bolsin> resultado = new ArrayList<>();
-        for (Bolsin b : bolsinRepository.findAll()) {
-            if (b.getCmOrigen() != null && b.getCmOrigen().getCodigo().equals(codigoCM) && b.estasEnviado()) {
-                resultado.add(b);
-            }
-        }
-        return resultado;
     }
 
     public Bolsin getBolsinPorNumero(int numeroBolsin) {

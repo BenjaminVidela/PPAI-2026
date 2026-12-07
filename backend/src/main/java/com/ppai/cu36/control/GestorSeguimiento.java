@@ -7,7 +7,7 @@ import com.ppai.cu36.dto.BolsinLocalizacion;
 import com.ppai.cu36.dto.ConsultaSeguimientoResponse;
 import com.ppai.cu36.iterador.IAgregado;
 import com.ppai.cu36.iterador.IIterador;
-import com.ppai.cu36.iterador.IteradorBolsines;
+import com.ppai.cu36.iterador.IteradorBolsin;
 import com.ppai.cu36.model.*;
 import com.ppai.cu36.repository.DataRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +38,6 @@ public class GestorSeguimiento implements IAgregado {
     private String fechaHoraActual;
     private String nombreCMUsuarioLogueado;
     private int numeroBolsin;
-    // Nota: en el diagrama figura como String, se conserva int para mantener compatibilidad con DTO y frontend
     private int numeroPrecinto;
     private List<BolsinLocalizacion> posicionBolsin;
 
@@ -89,7 +88,7 @@ public class GestorSeguimiento implements IAgregado {
     public IIterador crearIterador() {
         this.bolsin = dataRepository.getAllBolsines().toArray(new Bolsin[0]);
         Object[] filtros = { this.CMOrigen };
-        return new IteradorBolsines(filtros, this.bolsin);
+        return new IteradorBolsin(filtros, this.bolsin);
     }
 
     /**
@@ -99,7 +98,7 @@ public class GestorSeguimiento implements IAgregado {
         this.bolsinesEnviados = new ArrayList<>();
         IIterador iterador = crearIterador();
         iterador.primero();
-        while (!iterador.haTerminado()) {
+        while (!iterador.haFinalizado()) {
             Bolsin b = (Bolsin) iterador.elementoActual();
             if (b != null) {
                 this.bolsinesEnviados.add(b);

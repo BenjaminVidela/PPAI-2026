@@ -35,7 +35,7 @@ que heredan de `JpaRepository` y proveen las operaciones de alta, baja, modifica
 sin escribir SQL. `DataRepository` es el punto de acceso que usan el `GestorSeguimiento` y los
 controladores, y delega en esos repositorios, por lo que el gestor y el patrón Iterator no se
 modificaron: el `GestorSeguimiento` obtiene los bolsines de la base de datos y los recorre con el
-`IteradorBolsines`.
+`IteradorBolsin`.
 
 ## Configuración de la conexión
 

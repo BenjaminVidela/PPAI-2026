@@ -6,14 +6,19 @@ package com.ppai.cu36.iterador;
 public interface IIterador {
 
     /**
+     * Clase: IIterador | Mensaje del diagrama de secuencia: comprobarFiltro(filtro : Object[]) : boolean
+     */
+    boolean comprobarFiltro(Object[] filtro);
+
+    /**
      * Clase: IIterador | Mensaje del diagrama de secuencia: elementoActual() : Object
      */
     Object elementoActual();
 
     /**
-     * Clase: IIterador | Mensaje del diagrama de secuencia: haTerminado() : boolean
+     * Clase: IIterador | Mensaje del diagrama de secuencia: haFinalizado() : boolean
      */
-    boolean haTerminado();
+    boolean haFinalizado();
 
     /**
      * Clase: IIterador | Mensaje del diagrama de secuencia: primero()
@@ -24,9 +29,4 @@ public interface IIterador {
      * Clase: IIterador | Mensaje del diagrama de secuencia: siguiente()
      */
     void siguiente();
-
-    /**
-     * Clase: IIterador | Operación del diagrama de clases: ultimo() : void
-     */
-    void ultimo();
 }

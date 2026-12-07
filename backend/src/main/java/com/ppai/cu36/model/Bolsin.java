@@ -18,7 +18,6 @@ public class Bolsin {
     private LocalDate fecha;
     @Column(name = "numero_bolsin", nullable = false, unique = true)
     private int numeroBolsin;
-    // Nota: en el diagrama de clases figura como String, se conserva int para mantener compatibilidad con DTO y frontend
     @Column(name = "numero_precinto")
     private int numeroPrecinto;
     private double peso;
@@ -49,14 +48,7 @@ public class Bolsin {
     }
 
     /**
-     * Clase: Bolsin | Mensaje del diagrama de secuencia: sonTusParametros(cmOrigen) : boolean
-     */
-    public boolean sonTusParametros(ComisionMedica cmOrigen) {
-        return esTuCMOrigen(cmOrigen) && estasEnviado();
-    }
-
-    /**
-     * Clase: Bolsin | Mensaje del diagrama de secuencia: esTuCMOrigen(cmOrigen)
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: esTuCMOrigen(cm) : boolean
      */
     public boolean esTuCMOrigen(ComisionMedica cm) {
         return cmOrigen != null
@@ -66,9 +58,9 @@ public class Bolsin {
     }
 
     /**
-     * Clase: Bolsin | Mensaje del diagrama de secuencia: estasEnviado()
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: buscarBolsinesEnviados() : boolean
      */
-    public boolean estasEnviado() {
+    public boolean buscarBolsinesEnviados() {
         if (cambiosEstado == null) {
             return false;
         }
@@ -102,8 +94,7 @@ public class Bolsin {
     public int getNumeroBolsin() { return numeroBolsin; }
 
     /**
-     * Clase: Bolsin | Mensaje del diagrama de secuencia: getNumeroPrecinto()
-     * Nota: en el diagrama devuelve String, se conserva int para no romper BolsinDTO ni el frontend.
+     * Clase: Bolsin | Mensaje del diagrama de secuencia: getNumeroPrecinto() : int
      */
     public int getNumeroPrecinto() { return numeroPrecinto; }
 
