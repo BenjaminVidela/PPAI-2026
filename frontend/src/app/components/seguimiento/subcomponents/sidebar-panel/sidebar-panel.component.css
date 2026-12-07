@@ -332,6 +332,29 @@
 
 .sp-vacio-btn:hover { background: var(--lg-accent); color: var(--lg-text-on-accent); }
 
+.sp-vacio-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sp-vacio-btn--secundario {
+  background: transparent;
+}
+
+.sp-vacio-nota {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: var(--lg-text-secondary);
+  opacity: 0.8;
+}
+
+.sp-vacio--error .sp-vacio-icono {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
 /* Móvil y tablet vertical: bottom sheet con 3 posiciones + safe-area + áreas táctiles >= 44px */
 @media (max-width: 768px) {
   .sp-panel {

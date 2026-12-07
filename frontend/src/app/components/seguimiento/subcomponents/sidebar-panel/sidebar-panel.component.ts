@@ -46,12 +46,14 @@ export class SidebarPanelComponent {
   readonly cargando = input<boolean>(false);
   readonly colapsado = input<boolean>(false);
   readonly mensajeError = input<string>('');
+  readonly errorConexion = input<string>('');
 
   readonly filtrosCambio = output<FiltrosSeguimiento>();
   readonly limpiarFiltros = output<void>();
   readonly seleccionarBolsin = output<BolsinDTO>();
   readonly toggleColapsar = output<void>();
   readonly solicitarCambioUsuario = output<void>();
+  readonly solicitarActualizar = output<void>();
   readonly sheetEstadoCambio = output<EstadoSheetMovil>();
 
   readonly filtrosAbiertos = signal(false);

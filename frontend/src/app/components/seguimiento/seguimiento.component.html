@@ -88,12 +88,14 @@
       [nombreCMOrigen]="nombreCMUsuarioLogueado"
       [cargando]="cargando"
       [colapsado]="panelColapsado"
-      [mensajeError]="mensajeSinBolsines || error"
+      [mensajeError]="mensajeSinBolsines"
+      [errorConexion]="error"
       (filtrosCambio)="onFiltrosCambio($event)"
       (limpiarFiltros)="limpiarFiltros()"
       (seleccionarBolsin)="tomarSeleccionBolsin($event)"
       (toggleColapsar)="onToggleColapsarPanel()"
       (solicitarCambioUsuario)="onSolicitarCambioUsuario()"
+      (solicitarActualizar)="opcionConsultarSeguimiento()"
       (sheetEstadoCambio)="onSheetEstadoMovilCambio($event)"
     />
   </div>

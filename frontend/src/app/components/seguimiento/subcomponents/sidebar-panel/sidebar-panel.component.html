@@ -256,37 +256,67 @@
               <span class="lg-skeleton sp-sk-foot"></span>
             </div>
           }
-        } @else if (totalBolsines() === 0) {
-          <div class="sp-vacio" role="status">
+        } @else if (errorConexion()) {
+          <div class="sp-vacio sp-vacio--error" role="alert">
             <div class="sp-vacio-icono" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 9.5L12 5L20 9.5V16.5L12 21L4 16.5V9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                <path d="M12 13V21M4 9.5L12 13L20 9.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M12 8V13M12 16.5H12.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                <path d="M10.3 4.2L2.8 17.5C2.1 18.8 3 20.3 4.5 20.3H19.5C21 20.3 21.9 18.8 21.2 17.5L13.7 4.2C13 2.9 11 2.9 10.3 4.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
               </svg>
             </div>
-
-            <h3 class="sp-vacio-titulo">
-              {{ mensajeError() || 'No hay bolsines en estado Enviado para su comisión.' }}
-            </h3>
-
-            @if (usuarioActual(); as u) {
-              <p class="sp-vacio-texto">
-                Sesión activa: <strong>{{ nombreUsuarioVisible() }}</strong> ({{ u.rolNombre }}, {{ u.cmNombre }}).
-                Podés cambiar a otro usuario en el selector superior para consultar otra comisión médica.
-              </p>
-            } @else {
-              <p class="sp-vacio-texto">
-                No se encontraron bolsines enviados en esta comisión. Probá cambiar de usuario desde la barra superior.
-              </p>
-            }
-
+            <h3 class="sp-vacio-titulo">No pudimos conectarnos con el servidor</h3>
+            <p class="sp-vacio-texto">
+              Revisá que el sistema esté en funcionamiento y volvé a intentarlo en unos segundos.
+            </p>
             <button
               type="button"
               class="sp-vacio-btn lg-focusable"
-              (click)="solicitarCambioUsuario.emit()"
+              (click)="solicitarActualizar.emit()"
             >
-              Cambiar de usuario
+              Reintentar
             </button>
+          </div>
+        } @else if (totalBolsines() === 0) {
+          <div class="sp-vacio sp-vacio--tranquilo" role="status">
+            <div class="sp-vacio-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 9.5L12 5L20 9.5V16.5L12 21L4 16.5V9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M9 13.2L11 15.2L15.2 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <h3 class="sp-vacio-titulo">No hay bolsines en tránsito</h3>
+            <p class="sp-vacio-texto">
+              @if (cmVisible()) {
+                En este momento <strong>{{ cmVisible() }}</strong> no tiene bolsines en estado Enviado.
+              } @else {
+                En este momento tu comisión no tiene bolsines en estado Enviado.
+              }
+              Cuando se envíe uno, vas a poder seguir su ubicación desde acá.
+            </p>
+
+            <div class="sp-vacio-acciones">
+              <button
+                type="button"
+                class="sp-vacio-btn lg-focusable"
+                (click)="solicitarActualizar.emit()"
+              >
+                Actualizar
+              </button>
+              <button
+                type="button"
+                class="sp-vacio-btn sp-vacio-btn--secundario lg-focusable"
+                (click)="solicitarCambioUsuario.emit()"
+              >
+                Consultar otra comisión
+              </button>
+            </div>
+
+            @if (usuarioActual()) {
+              <p class="sp-vacio-nota">
+                Sesión: {{ nombreUsuarioVisible() }}
+              </p>
+            }
           </div>
         } @else if (bolsines().length === 0) {
           <div class="sp-vacio" role="status">
@@ -296,9 +326,14 @@
                 <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
               </svg>
             </div>
-            <h3 class="sp-vacio-titulo">No hay bolsines que coincidan con el filtro.</h3>
+            <h3 class="sp-vacio-titulo">No se encuentra el bolsín</h3>
             <p class="sp-vacio-texto">
-              Ajustá el precinto o los criterios aplicados para ver los {{ totalBolsines() }} bolsines enviados.
+              @if (filtros().precinto.trim()) {
+                No hay ningún bolsín enviado con el precinto <strong>{{ filtros().precinto.trim() }}</strong>.
+              } @else {
+                Ningún bolsín enviado coincide con los filtros aplicados.
+              }
+              Revisá los datos ingresados o limpiá los filtros para ver los {{ totalBolsines() }} bolsines enviados.
             </p>
             <button
               type="button"
